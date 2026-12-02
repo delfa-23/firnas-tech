@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.hero-section {
+    background-image: linear-gradient(112deg, #071e4b 0%, #0b3479 48%, #0757b7 100%);
+}
+
+.hero-section::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(ellipse at 42% 2%, transparent 0 15rem, rgb(255 255 255 / 5%) 15.05rem, transparent 15.15rem 27rem, rgb(255 255 255 / 4%) 27.05rem, transparent 27.15rem 40rem, rgb(255 255 255 / 3%) 40.05rem, transparent 40.15rem),
+        linear-gradient(145deg, transparent 40%, rgb(3 14 48 / 12%));
+    content: '';
+    pointer-events: none;
+}
+
+.hero-orbits {
+    background:
+        radial-gradient(ellipse at center, transparent 0 38%, rgb(255 255 255 / 9%) 38.1%, transparent 38.4%),
+        radial-gradient(ellipse at center, transparent 0 55%, rgb(255 255 255 / 7%) 55.1%, transparent 55.4%),
+        radial-gradient(ellipse at center, transparent 0 72%, rgb(255 255 255 / 5%) 72.1%, transparent 72.4%);
+}
+
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    .registration-receipt,
+    .registration-receipt * {
+        visibility: visible !important;
+    }
+
+    .registration-receipt {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+    }
+}
